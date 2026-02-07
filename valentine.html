@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: pink;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 60px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 12px 28px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: red;
+      color: white;
+      border: none;
+      margin-right: 20px;
+    }
+
+    #no {
+      background: white;
+      position: absolute;
+    }
+
+    #msg {
+      margin-top: 30px;
+      font-size: 28px;
+      color: darkred;
+      font-weight: bold;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: 0;
+      font-size: 24px;
+      animation: fly 4s linear infinite;
+    }
+
+    @keyframes fly {
+      0% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Will you be my Valentine?</h1>
+
+  <button id="yes" onclick="yesClick()">Yes</button>
+  <button id="no">No</button>
+
+  <div id="msg"></div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 100);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNo);   // Laptop
+    noBtn.addEventListener("touchstart", moveNo);  // Mobile
+
+    function yesClick() {
+      document.getElementById("msg").innerText =
+        "Love u my Heeru Goud";
+      startHearts();
+    }
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "♥";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 4000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
